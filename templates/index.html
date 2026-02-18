@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Disease Prediction System</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(to right, #4e73df, #1cc88a);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            width: 350px;
+            box-shadow: 0px 0px 15px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        input {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 10px;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #4e73df;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #2e59d9;
+        }
+
+        .result {
+            margin-top: 15px;
+            font-weight: bold;
+            text-align: center;
+            color: green;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Disease Prediction</h2>
+
+    <form method="POST">
+        <input type="number" name="fever" placeholder="Fever (0 or 1)" min="0" max="1" required>
+        <input type="number" name="cough" placeholder="Cough (0 or 1)" min="0" max="1" required>
+        <input type="number" name="headache" placeholder="Headache (0 or 1)" min="0" max="1" required>
+        <input type="number" name="fatigue" placeholder="Fatigue (0 or 1)" min="0" max="1" required>
+        <input type="number" name="sore_throat" placeholder="Sore Throat (0 or 1)" min="0" max="1" required>
+        <input type="number" name="body_pain" placeholder="Body Pain (0 or 1)" min="0" max="1" required>
+        <input type="number" name="vomiting" placeholder="Vomiting (0 or 1)" min="0" max="1" required>
+
+        <button type="submit">Predict Disease</button>
+    </form>
+
+    {% if prediction %}
+<div class="result">
+    <strong>Prediction:</strong> {{ prediction }} <br>
+    <strong>Confidence:</strong> {{ confidence }}% <br>
+    <strong>Details:</strong> {{ description }}
+</div>
+{% endif %}
+    {% if accuracy %}
+    <div class="result">
+        Prediction: {{ prediction }} <br>
+        Confidence: {{ confidence }}% <br>
+        {{ description }}
+    </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>

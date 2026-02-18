@@ -1,0 +1,9 @@
+fever,cough,headache,fatigue,sore_throat,body_pain,vomiting,disease
+1,1,0,1,1,1,0,Flu
+1,1,1,1,0,1,0,Flu
+0,0,1,0,0,0,0,Migraine
+0,0,0,0,0,0,0,Healthy
+1,0,1,1,0,1,1,Typhoid
+0,1,0,0,1,0,0,Cold
+1,1,1,1,1,1,1,Severe Flu
+0,1,0,0,1,0,1,Infection
